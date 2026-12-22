@@ -1,0 +1,12 @@
+[
+  { "id": "london", "name": "London", "country": "United Kingdom", "latitude": 51.5072, "longitude": -0.1276 },
+  { "id": "new-york", "name": "New York", "country": "United States", "latitude": 40.7128, "longitude": -74.006 },
+  { "id": "tokyo", "name": "Tokyo", "country": "Japan", "latitude": 35.6762, "longitude": 139.6503 },
+  { "id": "sydney", "name": "Sydney", "country": "Australia", "latitude": -33.8688, "longitude": 151.2093 },
+  { "id": "mumbai", "name": "Mumbai", "country": "India", "latitude": 19.076, "longitude": 72.8777 },
+  { "id": "chennai", "name": "Chennai", "country": "India", "latitude": 13.0827, "longitude": 80.2707 },
+  { "id": "dubai", "name": "Dubai", "country": "United Arab Emirates", "latitude": 25.2048, "longitude": 55.2708 },
+  { "id": "paris", "name": "Paris", "country": "France", "latitude": 48.8566, "longitude": 2.3522 },
+  { "id": "reykjavik", "name": "Reykjavik", "country": "Iceland", "latitude": 64.1466, "longitude": -21.9426 },
+  { "id": "atlantis", "name": "Atlantis", "country": "Test location (always fails)", "latitude": 999, "longitude": 0 }
+]
