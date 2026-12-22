@@ -1,16 +1,14 @@
-import { useCallback, useEffect, useRef } from "react"
+import { useEffect, useState } from "react"
 
 
-export default function useDebounce(func, delay = 500) {
-    const timerId = useRef(null)
+export default function useDebounce(query, delay = 500) {
+    const [debouncedValue, setDebouncedValue] = useState('');
 
     useEffect(() => {
-        return () => clearTimeout(timerId.current);
-    }, []);
+        const timerId = setTimeout(() => setDebouncedValue(query)
+            , delay);
+        return () => clearTimeout(timerId);
+    }, [query, delay]);
 
-    return useCallback((...arg) => {
-        clearTimeout(timerId.current);
-        timerId = setTimeout(() => func(...arg), delay);
-    }, [func, delay]);
-
+    return debouncedValue;
 }

@@ -1,8 +1,8 @@
 import './App.css'
-import WeatherApp from './questions/q2-weather/WeatherApp'
+import CitySearch from './questions/q3-city-search/CitySearch'
 
 function App() {
-  return <WeatherApp />
+  return <CitySearch />
 }
 
 export default App
