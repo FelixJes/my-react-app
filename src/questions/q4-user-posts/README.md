@@ -52,7 +52,7 @@ GET https://jsonplaceholder.typicode.com/comments?postId={id}
 ### Bonus (only once everything above works)
 - **Caching:** once a URL has loaded, loading it again shows the data instantly, with no request.
   The cache is shared between components, and failed requests are not cached. RTK Query does this
-  for you in Question 6. Building it by hand first shows you what RTK Query does behind the scenes.
+  for you in Question 7. Building it by hand first shows you what RTK Query does behind the scenes.
 
 ## Rules
 

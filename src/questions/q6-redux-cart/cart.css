@@ -1,0 +1,122 @@
+/* Styles for Question 6. The class names are listed in the README. */
+.shop {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    align-items: start;
+    gap: 24px;
+    padding: 24px;
+    text-align: left;
+}
+
+.shop-header {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shop-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.shop-filters input {
+    flex: 1;
+}
+
+.shop button,
+.shop input,
+.shop select {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.shop button {
+    cursor: pointer;
+}
+
+.shop button:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.shop button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.product,
+.cart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.product-name {
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+.cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item-name {
+    flex: 1 1 100%;
+    color: var(--text-h);
+}
+
+.cart-coupon {
+    display: flex;
+    gap: 8px;
+}
+
+.cart-coupon input {
+    flex: 1;
+}
+
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cart-total {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+.cart-message {
+    font-size: 14px;
+    color: var(--accent);
+}
+
+@media (max-width: 800px) {
+    .shop {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+}
