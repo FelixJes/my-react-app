@@ -1,0 +1,125 @@
+.todo-board {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    align-items: start;
+    gap: 24px;
+    padding: 24px;
+    text-align: left;
+}
+
+.todo-users,
+.todo-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.todo-board button,
+.todo-board input[type='text'] {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.todo-board button {
+    cursor: pointer;
+}
+
+.todo-board button:hover {
+    border-color: var(--accent-border);
+}
+
+.todo-board .todo-user {
+    text-align: left;
+}
+
+.todo-board .todo-user-selected,
+.todo-board .todo-user-selected:hover {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+}
+
+.todo-timer,
+.todo-progress {
+    font-size: 14px;
+}
+
+.todo-add,
+.todo-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.todo-add input,
+.todo-controls input[type='text'] {
+    flex: 1;
+}
+
+.todo-controls label {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.todo-item {
+    display: grid;
+    grid-template-columns: 1fr 160px auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.todo-item label {
+    display: flex;
+    gap: 8px;
+    color: var(--text-h);
+    cursor: pointer;
+}
+
+.todo-item-done span {
+    color: var(--text);
+    text-decoration: line-through;
+}
+
+@media (max-width: 720px) {
+    .todo-board {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .todo-users {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .todo-user {
+        flex-shrink: 0;
+    }
+
+    .todo-item {
+        grid-template-columns: 1fr auto;
+    }
+
+    .todo-item label {
+        grid-column: 1 / -1;
+    }
+}

@@ -14,15 +14,14 @@ export default function useFetch(url) {
             const response = await slowFetch(url, {
                 signal: abortController.signal,
             });
-            const data = await response.json().catch(() => null);
-
             if (!response.ok) {
-                throw new Error(data?.reason ?? 'Failed to Fetch the Data')
+                throw new Error(`Failed to Fetch the Data ${response.status}`)
             }
+            const data = await response.json();
             dispatch({ type: FETCH_SUCCESS, payload: data });
         } catch (error) {
             if (error.name === 'AbortError') return;
-            dispatch({ type: FETCH_ERROR, payload: error.message });
+            dispatch({ type: FETCH_ERROR, payload: error });
         }
     }
 
@@ -30,7 +29,7 @@ export default function useFetch(url) {
 
     useEffect(() => {
         if (!url) {
-            dispatch({ type: RESET});
+            dispatch({ type: RESET });
             return;
         }
         const abortController = new AbortController()

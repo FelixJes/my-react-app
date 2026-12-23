@@ -1,0 +1,126 @@
+/* Two columns: users on the left, posts on the right */
+.user-posts {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+    gap: 24px;
+    padding: 24px;
+    text-align: left;
+}
+
+.user-list,
+.post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* One card per user */
+.user {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.user:hover {
+    border-color: var(--accent-border);
+}
+
+.user p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* The first line (the name) stands out */
+.user p:first-child {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+/* Added alongside .user on the selected card */
+.selectedUser,
+.selectedUser:hover {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+}
+
+/* One card per post */
+.post {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.15s;
+}
+
+.post:hover {
+    border-color: var(--accent-border);
+}
+
+/* The post title */
+.post > p {
+    padding: 12px 16px;
+    font-size: 16px;
+    color: var(--text-h);
+    cursor: pointer;
+}
+
+/* The expanded area: comments, or their loading/error message */
+.post-item {
+    padding: 4px 16px;
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.post-item > p {
+    padding: 8px 0;
+}
+
+/* One comment, separated from the next by a line */
+.post-comments {
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.post-comments + .post-comments {
+    border-top: 1px solid var(--border);
+}
+
+/* Comment name */
+.post-comments p:first-child {
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+/* Comment email */
+.post-comments p:nth-child(2) {
+    font-size: 13px;
+    color: var(--accent);
+}
+
+/* Comment body: keep the line breaks from the API */
+.post-comments p:last-child {
+    margin-top: 6px;
+    white-space: pre-line;
+}
+
+/* Stack the columns on small screens */
+@media (max-width: 720px) {
+    .user-posts {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    /* Keep the user list short so the posts stay visible below it */
+    .user-list {
+        max-height: 40vh;
+        overflow-y: auto;
+    }
+
+    /* Scroll instead of squashing the cards */
+    .user {
+        flex-shrink: 0;
+    }
+}
