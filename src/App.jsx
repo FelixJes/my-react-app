@@ -1,8 +1,8 @@
 import './App.css'
-import CitySearch from './questions/q3-city-search/CitySearch'
+import UserList from './questions/q4-user-posts/UserList'
 
 function App() {
-  return <CitySearch />
+  return <UserList />
 }
 
 export default App

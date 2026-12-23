@@ -1,70 +1,81 @@
-# Question 4: User Posts Viewer
+# Question 4: User Posts with useReducer
 
-**Level:** Mid · **Suggested time:** 45–60 minutes
+**Level:** Mid · **Suggested time:** 60 minutes
 
 ## Scenario
 
-Product liked the User Directory. Now they want a **master–detail** screen: a list of users on
-the left, and when you click a user, their posts appear on the right.
+Our support team needs a screen to read what users have posted. Users are listed on the left.
+Clicking a user shows their posts. Clicking a post opens it and loads its comments.
+
+In Questions 2 and 3 you wrote each fetch by hand. This time you write **one** reusable hook
+and use it for every request on the screen.
 
 ## APIs
 
 ```
 GET https://jsonplaceholder.typicode.com/users
 GET https://jsonplaceholder.typicode.com/posts?userId={id}
+GET https://jsonplaceholder.typicode.com/comments?postId={id}
 ```
 
-Each post has `id`, `userId`, `title` and `body`.
+- A post has `id`, `userId`, `title` and `body`.
+- A comment has `id`, `postId`, `name`, `email` and `body`.
 
 ## Requirements
 
-### Layout and components
-1. Split the screen into at least **three components**, each in its own file in this folder:
-   - `UserPosts.jsx`: the parent. It is the one you render from `App.jsx`.
-   - `UserList.jsx`: shows the list of users.
-   - `PostList.jsx`: shows the posts of the selected user.
-2. `UserList` and `PostList` must get what they need **through props**. Decide yourself which
-   component owns which state, and be ready to explain why.
+### Part 1: a reusable fetch hook (`useFetch.js`)
+1. Write `useFetch(url)`. It returns `{ data, loading, error }`.
+2. If `url` is `null`, it sends no request and returns `{ data: null, loading: false, error: null }`.
+   This is how a component says "nothing to load yet".
+3. Manage the state with **`useReducer`**, not three separate `useState`s. Use three actions:
+   `FETCH_START`, `FETCH_SUCCESS` and `FETCH_ERROR`.
+4. Use `slowFetch` (in this folder) for every request.
+5. It must be race-safe: the result always belongs to the **latest** `url`.
+6. Handle HTTP errors (`response.ok`) as in the earlier questions.
 
-### Users (left side)
-3. Load the users when the screen mounts, with loading and error states (as in Question 1).
-4. Clicking a user **selects** them. The selected user must be **visibly highlighted**.
+### Part 2: users and posts
+7. Components, each in its own file: `UserPosts.jsx` (the parent, rendered from `App.jsx`),
+   `UserList.jsx`, `PostList.jsx` and `PostItem.jsx`.
+8. **Every** request in these components goes through `useFetch`. No component calls `fetch`
+   or has its own data-loading `useEffect`.
+9. The list of users shows a highlight on the selected user.
+10. Before a user is selected, show **"Select a user to see their posts"**. After that, show a
+    heading such as **"Posts by Leanne Graham (10)"**, with the number of posts.
 
-### Posts (right side)
-5. Before anything is selected, show **"Select a user to see their posts"**.
-6. When a user is selected, fetch their posts and show each post's **title and body**.
-7. The heading above the posts shows the selected user's **name**, e.g. **"Posts by Leanne Graham"**.
-8. The posts have their **own** loading and error states. While posts load, the user list on the
-   left must stay visible and clickable.
+### Part 3: comments
+11. Clicking a post's title **expands** it and loads its comments. Clicking it again collapses it.
+12. Only **one** post can be expanded at a time. Opening another post closes the first.
+13. Each comment shows its `name`, `email` and `body`. Comments have their own loading and error
+    states. The rest of the page stays usable while they load.
+14. Switching to another user must **not** leave a post expanded from the previous user.
 
-### The tricky part: race conditions
-9. Use the `slowFetch` helper in `slowFetch.js` (already written for you) for the **posts**
-   request. It waits a random 0.3–2.5 seconds before fetching, like a slow real-world network.
-10. Click quickly between several users. The posts on screen must **always belong to the user
-    who is currently selected**, never to a user you clicked earlier.
+### Bonus (only once everything above works)
+- **Caching:** once a URL has loaded, loading it again shows the data instantly, with no request.
+  The cache is shared between components, and failed requests are not cached. RTK Query does this
+  for you in Question 6. Building it by hand first shows you what RTK Query does behind the scenes.
 
 ## Rules
 
-- Only `useState` and `useEffect` (plus `useMemo` if you can justify it). No libraries.
+- Only React's built-in hooks. No libraries such as React Query or SWR.
 - Correct `key`s on every list.
-- Plain inline styles or a CSS file are both fine. Keep the styling simple; logic matters more.
+- Keep the styling simple. The logic matters most.
 
 ## How to run
 
-In `src/App.jsx`, change the import to:
+In `src/App.jsx`, import and render the new component:
 
 ```jsx
 import UserPosts from './questions/q4-user-posts/UserPosts'
 ```
 
-and render `<UserPosts />`.
+## How to test
 
-## How to test requirement 10
-
-1. Click user 1, then immediately click user 2, then user 3.
-2. Wait. The right side must end up showing user 3's posts, and stay that way.
-3. Repeat a few times. Because the delay is random, a broken solution only fails *sometimes*,
-   and that is exactly what makes this bug dangerous in real apps.
+1. **Race:** click users 1, 2 and 3 quickly. You must end up with user 3's posts.
+2. **Comments:** expand a post and wait for its comments. Collapse it.
+3. **One expanded post:** expand post A, then post B. Post A closes.
+4. **Switching users:** expand a post, then select a different user. Nothing is expanded.
+5. **Errors:** temporarily break the comments URL (`/commentz`). The error appears inside that post,
+   and the rest of the page still works.
 
 ## When you're done
 
