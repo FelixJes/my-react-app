@@ -1,8 +1,12 @@
 import './App.css'
-import TodoBoard from './questions/q5-debug-todos/TodoBoard.jsx'
+import ShopApp from './questions/q6-redux-cart/Shop.jsx'
+import { store } from './questions/q6-redux-cart/store.js'
+import { Provider } from 'react-redux'
 
 function App() {
-  return <TodoBoard />
+  return <Provider store={store}>
+    <ShopApp />
+  </Provider>
 }
 
 export default App
