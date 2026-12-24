@@ -75,6 +75,10 @@
     color: var(--text-h);
 }
 
+.product-out-of-stock{
+    color:red;
+}
+
 .cart-item {
     display: flex;
     flex-wrap: wrap;
@@ -87,6 +91,12 @@
 .cart-item-name {
     flex: 1 1 100%;
     color: var(--text-h);
+}
+
+.cart-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .cart-coupon {
