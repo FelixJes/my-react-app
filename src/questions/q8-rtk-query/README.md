@@ -1,4 +1,4 @@
-# Question 7: User Posts with RTK Query
+# Question 8: User Posts with RTK Query
 
 **Level:** Mid · **Suggested time:** 60–75 minutes
 
@@ -68,15 +68,16 @@ PATCH https://jsonplaceholder.typicode.com/posts/{id}      body: { "title": "New
 
 - Only `@reduxjs/toolkit` and `react-redux`. No other new libraries.
 - Correct `key`s on every list.
-- You may copy your CSS and markup from Question 4. Don't change the Question 4 files.
+- `rtkUserPosts.css` is a copy of your Question 4 CSS. You may copy the markup too. Don't change the
+  Question 4 files.
 - Split the screen into components however you like.
 
 ## How to run
 
-Once `RtkUserPosts.jsx` exists, render it in `src/App.jsx`:
+`src/App.jsx` already renders the starter `RtkUserPosts.jsx`:
 
 ```jsx
-import RtkUserPosts from './questions/q7-rtk-query/RtkUserPosts'
+import RtkUserPosts from './questions/q8-rtk-query/RtkUserPosts'
 ```
 
 ## How to test

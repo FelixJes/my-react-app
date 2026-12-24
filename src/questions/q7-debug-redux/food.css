@@ -1,0 +1,110 @@
+.food {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    align-items: start;
+    gap: 24px;
+    padding: 24px;
+    text-align: left;
+}
+
+.food-header {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.food-count,
+.food-name {
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+.food button,
+.food input[type='text'],
+.food select {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.food button {
+    cursor: pointer;
+}
+
+.food button:hover:not(:disabled),
+.food button[aria-pressed='true'] {
+    border-color: var(--accent);
+}
+
+.food button[aria-pressed='true'] {
+    background: var(--accent-bg);
+}
+
+.food button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.food-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 15px;
+}
+
+.food-filters input[type='text'] {
+    flex: 1;
+}
+
+.food-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.food-dish,
+.food-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.food-history {
+    margin-top: 16px;
+}
+
+.food-line,
+.food-tips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.food-line .food-name {
+    flex: 1;
+}
+
+.food-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+@media (max-width: 800px) {
+    .food {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+}

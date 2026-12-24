@@ -1,8 +1,8 @@
 import './App.css'
-import ShopApp from './questions/q6-redux-cart/ShopApp.jsx'
+import RtkUserPosts from './questions/q8-rtk-query/RtkUserPosts.jsx'
 
 function App() {
-  return <ShopApp />
+  return <RtkUserPosts />
 }
 
 export default App

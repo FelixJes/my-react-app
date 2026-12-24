@@ -8,7 +8,7 @@ A small shop needs a product page with a cart. The header, the product list and 
 the same data, so the team has decided to keep it in **Redux**.
 
 Everything here is **client state**: data that lives only in the browser. There is no API and no
-loading state. Question 7 covers **server state** with RTK Query, using the same store setup.
+loading state. Question 8 covers **server state** with RTK Query, using the same store setup.
 
 ## Setup
 
