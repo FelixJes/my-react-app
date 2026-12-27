@@ -1,4 +1,4 @@
-# Question 9: Create and Edit Posts with RTK Query, React Hook Form and Zod
+# Question 10: Create and Edit Posts with RTK Query, React Hook Form and Zod
 
 **Level:** Mid · **Suggested time:** 90 minutes
 
@@ -110,7 +110,7 @@ You'll need all three facts in Part 4.
 In `src/App.jsx`, render the starter instead of the Question 8 screen:
 
 ```jsx
-import PostsManager from './questions/q9-post-forms/PostsManager.jsx'
+import PostsManager from './questions/q10-post-forms/PostsManager.jsx'
 ```
 
 ## How to test

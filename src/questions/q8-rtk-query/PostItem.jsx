@@ -8,6 +8,7 @@ export default function PostItem({ post, userId, isOpen, onToggle }) {
     const [isEditing, setIsEditing] = useState(false);
     const [draftTitle, setDraftTitle] = useState('');
     const [saveError, setSaveError] = useState(null);
+    
     const [updatePostTitle] = useUpdatePostTitleMutation();
 
     const trimmed = draftTitle.trim();

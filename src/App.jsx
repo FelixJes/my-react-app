@@ -1,8 +1,8 @@
 import './App.css'
-import RtkUserPosts from './questions/q8-rtk-query/RtkUserPosts.jsx'
+import SupportPosts from './questions/q9-debug-rtk-query/SupportPosts.jsx'
 
 function App() {
-  return <RtkUserPosts />
+  return <SupportPosts />
 }
 
 export default App
