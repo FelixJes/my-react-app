@@ -1,0 +1,176 @@
+/* Page: toolbar, optional form, then the list */
+.posts-manager {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px;
+    text-align: left;
+}
+
+/* "Show posts by [select]" on the left, "New post" on the right */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.toolbar label {
+    color: var(--text-h);
+}
+
+/* Shared look for inputs, textareas and selects */
+.posts-manager input,
+.posts-manager textarea,
+.posts-manager select {
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.posts-manager input:focus,
+.posts-manager textarea:focus,
+.posts-manager select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Set aria-invalid="true" on a field with an error */
+.posts-manager [aria-invalid="true"] {
+    border-color: #d93025;
+}
+
+/* Buttons */
+.posts-manager button {
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-h);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.posts-manager button:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.posts-manager button.primary {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.posts-manager button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* The Create / Edit form */
+.post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+    background: var(--accent-bg);
+}
+
+.post-form h2 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text-h);
+}
+
+/* One label + control + message */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-h);
+}
+
+.field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* The message under a field */
+.field-error {
+    margin: 0;
+    font-size: 13px;
+    color: #d93025;
+}
+
+/* "123 / 500" under the body */
+.char-count {
+    margin: 0;
+    align-self: flex-end;
+    font-size: 12px;
+}
+
+.char-count.over {
+    color: #d93025;
+}
+
+/* Request failed: shown above the buttons */
+.form-error {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #d93025;
+    background: rgba(217, 48, 37, 0.08);
+    border-radius: 6px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* The list of posts */
+.post-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.post-card {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.post-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.post-card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: var(--text-h);
+}
+
+.post-card p {
+    margin: 0;
+    font-size: 14px;
+    white-space: pre-line;
+}

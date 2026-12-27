@@ -59,12 +59,104 @@
     border-color: var(--accent-border);
 }
 
-/* The post title */
-.post > p {
-    padding: 12px 16px;
+/* "Posts by Leanne Graham (10)" */
+.posts-heading {
+    margin: 0 0 4px;
+    font-size: 20px;
+    color: var(--text-h);
+}
+
+/* The post title: the part you click */
+.post-title {
+    padding: 12px 16px 4px;
     font-size: 16px;
+    font-weight: 600;
     color: var(--text-h);
     cursor: pointer;
+}
+
+.post-title:hover,
+.post-title.open {
+    color: var(--accent);
+}
+
+/* Title row: title on the left, Edit button on the right */
+.post-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.post-header .post-title {
+    flex: 1;
+}
+
+.post-header button {
+    margin: 10px 16px 0 0;
+}
+
+/* Edit mode: input, Save, Cancel */
+.post-edit {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 4px;
+}
+
+.post-edit input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-h);
+    background: var(--bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 6px;
+}
+
+.post-header button,
+.post-edit button {
+    padding: 4px 12px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--text-h);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.post-header button:hover,
+.post-edit button:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.post-edit button[type="submit"] {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.post-edit button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Save failed */
+.post-error {
+    margin: 0 16px 8px;
+    padding: 6px 10px;
+    font-size: 14px;
+    color: #d93025;
+    background: rgba(217, 48, 37, 0.08);
+    border-radius: 6px;
+}
+
+/* The post body, quieter than the title */
+.post-body {
+    padding: 0 16px 12px;
+    font-size: 14px;
+    white-space: pre-line;
 }
 
 /* The expanded area: comments, or their loading/error message */
@@ -74,17 +166,17 @@
     border-top: 1px solid var(--border);
 }
 
-.post-item > p {
+.post-item>p {
     padding: 8px 0;
 }
 
 /* One comment, separated from the next by a line */
 .post-comments {
-    padding: 12px 0;
+    padding: 12px 0 12px 0;
     overflow-wrap: anywhere;
 }
 
-.post-comments + .post-comments {
+.post-comments+.post-comments {
     border-top: 1px solid var(--border);
 }
 
