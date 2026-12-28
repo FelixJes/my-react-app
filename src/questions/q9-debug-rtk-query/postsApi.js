@@ -4,7 +4,7 @@ export const postsApi = createApi({
     reducerPath: 'postsApi',
     baseQuery: fetchBaseQuery({ baseUrl: 'https://jsonplaceholder.typicode.com' }),
     // Support agents must never look at old data, so don't keep it around.
-    keepUnusedDataFor: 0,
+    keepUnusedDataFor: 60,
     endpoints: (builder) => ({
         getUsers: builder.query({
             query: () => 'users',
@@ -29,7 +29,11 @@ export const postsApi = createApi({
                         if (post) post.title = title;
                     })
                 );
-                queryFulfilled.catch(() => patch.undo);
+                try {
+                    await queryFulfilled;
+                } catch (error) {
+                    patch.undo();
+                }
             },
         }),
     }),

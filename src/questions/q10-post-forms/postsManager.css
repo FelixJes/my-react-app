@@ -174,3 +174,10 @@
     font-size: 14px;
     white-space: pre-line;
 }
+
+/* Shown on posts that only exist in this tab */
+.post-card .post-note {
+    margin-top: 8px;
+    font-size: 12px;
+    font-style: italic;
+}

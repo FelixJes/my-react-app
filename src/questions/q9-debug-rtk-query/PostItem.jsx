@@ -3,9 +3,10 @@ import { useUpdatePostTitleMutation } from './postsApi';
 import { getErrorMessage } from './getErrorMessage';
 import CommentsList from './CommentsList';
 
-export default function PostItem({ post, isOpen, onToggle, isEditing, onEditingChange }) {
+export default function PostItem({ post, isOpen, onToggle }) {
     const [draftTitle, setDraftTitle] = useState(post.title);
     const [saveError, setSaveError] = useState(null);
+    const [isEditing, setIsEditing] = useState(false);
     const [updatePostTitle] = useUpdatePostTitleMutation();
 
     const trimmed = draftTitle.trim();
@@ -13,17 +14,17 @@ export default function PostItem({ post, isOpen, onToggle, isEditing, onEditingC
     function startEditing() {
         setDraftTitle(post.title);
         setSaveError(null);
-        onEditingChange(true);
+        setIsEditing(true);
     }
 
     async function handleSave(event) {
         event.preventDefault();
         if (!trimmed) return;
 
-        onEditingChange(false);
+        setIsEditing(false);
         setSaveError(null);
         try {
-            await updatePostTitle({ id: post.id, title: trimmed }).unwrap();
+            await updatePostTitle({ id: post.id, title: trimmed, userId: post.userId }).unwrap();
         } catch (error) {
             setSaveError(`Couldn't save the title: ${getErrorMessage(error)}`);
         }
@@ -39,7 +40,7 @@ export default function PostItem({ post, isOpen, onToggle, isEditing, onEditingC
                         aria-label="Post title"
                     />
                     <button type="submit" disabled={!trimmed}>Save</button>
-                    <button type="button" onClick={() => onEditingChange(false)}>Cancel</button>
+                    <button type="button" onClick={() => setIsEditing(false)}>Cancel</button>
                 </form>
             ) : (
                 <div className="post-header">
@@ -56,7 +57,7 @@ export default function PostItem({ post, isOpen, onToggle, isEditing, onEditingC
 
             {isOpen && (
                 <div className="post-item">
-                    <CommentsList selectedPostId={post.id} />
+                    <CommentsList key={post.id} postId={post.id} />
                 </div>
             )}
         </div>

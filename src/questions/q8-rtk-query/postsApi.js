@@ -20,7 +20,7 @@ export const postsApi = createApi(
             // cached list (getPostsByUser(userId)) holds this post.
             updatePostTitle: builder.mutation({
                 query: ({ id, title }) => ({
-                    url: `postzs/${id}`,
+                    url: `posts/${id}`,
                     method: 'PATCH',
                     body: { title },
                 }),

@@ -1,8 +1,8 @@
 import './App.css'
-import SupportPosts from './questions/q9-debug-rtk-query/SupportPosts.jsx'
+import PostsManager from './questions/q10-post-forms/PostsManager.jsx'
 
 function App() {
-  return <SupportPosts />
+  return <PostsManager />
 }
 
 export default App

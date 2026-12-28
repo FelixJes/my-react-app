@@ -5,8 +5,7 @@ import PostItem from './PostItem';
 
 export default function PostList({ user }) {
     const [openPostId, setOpenPostId] = useState(null);
-    const [isEditing, setIsEditing] = useState(false);
-    const { data: posts, isLoading, isFetching, isError, error } = useGetPostsByUserQuery(user);
+    const { data: posts, isLoading, isFetching, isError, error } = useGetPostsByUserQuery(user.id);
 
     if (isError) return <p>Failed to load posts: {getErrorMessage(error)}</p>;
     if (isLoading) return <p>Loading posts...</p>;
@@ -22,8 +21,6 @@ export default function PostList({ user }) {
                     post={post}
                     isOpen={openPostId === post.id}
                     onToggle={() => setOpenPostId(openPostId === post.id ? null : post.id)}
-                    isEditing={isEditing}
-                    onEditingChange={setIsEditing}
                 />
             ))}
 
