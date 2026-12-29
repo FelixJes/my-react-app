@@ -1,8 +1,8 @@
 import './App.css'
-import PostsManager from './questions/q10-post-forms/PostsManager.jsx'
+import TeamApp from './questions/q13-team-builder/TeamApp.jsx'
 
 function App() {
-  return <PostsManager />
+  return <TeamApp />
 }
 
 export default App

@@ -1,0 +1,71 @@
+/*
+  Styles for Question 12. Class names to use:
+
+  recipes          the <main> in RecipeApp (already there)
+  recipe-layout    a <div> around the list and the details, side by side
+  recipe-list      the <ul> of recipes, with one <button> in each <li>
+  selected         the <button> of the selected recipe
+  recipe-details   the <section> with the details or their messages
+  error            an error message
+*/
+
+.recipes {
+  padding: 24px;
+  text-align: left;
+}
+
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.recipe-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recipe-list button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.recipe-list button:hover {
+  border-color: var(--accent);
+}
+
+.recipe-list button.selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.recipe-details {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.recipe-details h2 {
+  margin-top: 0;
+}
+
+.recipes .error {
+  color: #d92d20;
+}
+
+@media (max-width: 700px) {
+  .recipe-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,95 @@
+/*
+  Styles for Question 13. Class names to use:
+
+  team-app       the <main> in TeamApp (already there)
+  team-layout    one <div> in TeamApp around the three areas below
+  user-list      the <ul> of people, with one <button> in each <li>
+  selected       the <button> of the selected person
+  user-details   the <section> with the profile or its messages
+  team-panel     the <section> with your team
+  team-members   the <ul> of team members, inside team-panel
+  error          an error message
+*/
+
+.team-app {
+  padding: 24px;
+  text-align: left;
+}
+
+.team-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+.user-list,
+.team-members {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-app button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.team-app button:hover:enabled {
+  border-color: var(--accent);
+}
+
+.team-app button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.user-list button {
+  width: 100%;
+  text-align: left;
+}
+
+.user-list button.selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.user-details,
+.team-panel {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.user-details h2,
+.team-panel h2 {
+  margin-top: 0;
+}
+
+.user-details button {
+  margin: 12px 8px 0 0;
+}
+
+.team-members li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.team-app .error {
+  color: #d92d20;
+}
+
+@media (max-width: 900px) {
+  .team-layout {
+    grid-template-columns: 1fr;
+  }
+}

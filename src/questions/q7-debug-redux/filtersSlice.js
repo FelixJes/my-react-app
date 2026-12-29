@@ -8,7 +8,7 @@ const filtersSlice = createSlice({
     reducers: {
         setSearch: (state, action) => {
             state.search = action.payload;
-        },
+        },  
         setCategory: (state, action) => {
             state.category = action.payload;
         },

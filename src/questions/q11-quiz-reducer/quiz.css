@@ -1,0 +1,118 @@
+.quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+    text-align: left;
+}
+
+.quiz h1,
+.quiz h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--text-h);
+}
+
+.quiz p {
+    margin: 0;
+}
+
+/* "Question 2 of 5" on the left, the time on the right */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+}
+
+.quiz-timer {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-h);
+}
+
+/* Added alongside .quiz-timer in the last 10 seconds */
+.quiz-timer.low {
+    font-weight: 700;
+    color: #d93025;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quiz button {
+    padding: 8px 16px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-h);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.quiz button:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.quiz button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.quiz button.primary {
+    align-self: flex-start;
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* One answer. Set aria-pressed="true" on the chosen one */
+.quiz button.quiz-option {
+    padding: 12px 16px;
+    text-align: left;
+}
+
+.quiz button.quiz-option[aria-pressed="true"] {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+}
+
+/* Previous and Next */
+.quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* One row per question on the results screen */
+.quiz-result {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 8px;
+}
+
+.quiz-result h2 {
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+.quiz-result p {
+    font-size: 15px;
+}
+
+.quiz-result.correct {
+    border-left-color: #188038;
+}
+
+.quiz-result.wrong {
+    border-left-color: #d93025;
+}
